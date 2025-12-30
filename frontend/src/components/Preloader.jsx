@@ -1,7 +1,17 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Preloader = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const redirectTo = typeof window !== 'undefined' ? (sessionStorage.getItem('redirectToPath') || '/') : '/';
+    const timer = setTimeout(() => {
+      navigate(redirectTo, { replace: true });
+      try { sessionStorage.removeItem('redirectToPath'); } catch { /* noop */ }
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [navigate]);
   return (
     <>
     <div className='w-full h-screen flex justify-center items-center bg-black'>

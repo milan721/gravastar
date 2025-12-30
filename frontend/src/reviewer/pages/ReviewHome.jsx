@@ -1,27 +1,19 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState, useContext } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronDown, faChevronUp, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import Header from '../components/ReviewHeader'
 import Footer from '../../components/Footer'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { searchKeyContext } from '../../context/contextShare'
 
 
   const Home = () => {
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState("All");
-  const options = ["All", "Authors", "Articles", "Journals", "Conferences", "Books"];
-  const dropdownRef = useRef(null);
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+  const { setSearchKey } = useContext(searchKeyContext);
 
   
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  useEffect(() => {}, []);
 
   return (
     <>
@@ -35,48 +27,22 @@ import { Link } from 'react-router-dom'
             <h3 className="text-5xl text-center">Advancing Technology for Humanity</h3>
 
           
-            <div className="flex items-center w-full max-w-md bg-white shadow-sm mt-10 relative">
-           
-              <div className="relative" ref={dropdownRef}>
-                <button
-                  onClick={() => setOpen(!open)}
-                  className="px-4 py-3 text-gray-700 bg-white w-28 flex justify-between items-center focus:outline-none"
-                >
-                  <span>{selected}</span>
-                  <FontAwesomeIcon icon={open ? faChevronUp : faChevronDown} className="text-gray-500" />
-                </button>
-
-                {open && (
-                  <ul className="absolute left-0 top-full mt-1 w-28 bg-white shadow-md z-10">
-                    {options.map((option) => (
-                      <li
-                        key={option}
-                        className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-black"
-                        onClick={() => {
-                          setSelected(option);
-                          setOpen(false);
-                        }}
-                      >
-                        {option}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-         
+            {/* Simple Search Bar (mirrors user Home) */}
+            <div className="flex items-center w-full max-w-md bg-white shadow-sm mt-10 rounded-full overflow-hidden">
               <input
                 type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search"
-                className="flex-grow py-3 px-4 text-gray-700 focus:outline-none placeholder-gray-400"
+                className="grow py-3 px-4 text-gray-700 focus:outline-none placeholder-gray-500"
               />
-
-          
-              <Link to={'/review-collections'}>
-                <button className="px-4 text-blue-700 hover:text-blue-900">
-                  <FontAwesomeIcon icon={faMagnifyingGlass} />
-                </button>
-              </Link>
+              <button
+                className="px-4 text-blue-700 hover:text-blue-900"
+                onClick={() => { setSearchKey(query); navigate('/review-collections'); }}
+                aria-label="Search"
+              >
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+              </button>
             </div>
           </div>
 
@@ -114,7 +80,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         <h5 className="mb-1 text-2xl font-bold tracking-tight text-gray-900">
           Viswam N. Vishnu
         </h5>
@@ -149,7 +115,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         <h5 className="mb-1 text-2xl font-bold tracking-tight text-gray-900">
           Sreehari J.
         </h5>
@@ -182,7 +148,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         <h5 className="mb-1 text-2xl font-bold tracking-tight text-gray-900">
           Sidharth G. K.
         </h5>
@@ -215,7 +181,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         <h5 className="mb-1 text-2xl font-bold tracking-tight text-gray-900">
           Sruthy Shibu
         </h5>
@@ -270,7 +236,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         
         <p className="mb-3 font-normal text-gray-700">
           As the most powerful space telescope ever built, Webb is set to reveal the hidden universe in unprecedented detail. Webb is an international collaboration between NASA, the European Space Agency, and the Canadian Space Agency.
@@ -296,7 +262,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         
         <p className="mb-3 font-normal text-gray-700">
           As the most powerful space telescope ever built, Webb is set to reveal the hidden universe in unprecedented detail. Webb is an international collaboration between NASA, the European Space Agency, and the Canadian Space Agency.
@@ -322,7 +288,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         
         <p className="mb-3 font-normal text-gray-700">
           As the most powerful space telescope ever built, Webb is set to reveal the hidden universe in unprecedented detail. Webb is an international collaboration between NASA, the European Space Agency, and the Canadian Space Agency.
@@ -348,7 +314,7 @@ We envision a digital ecosystem that promotes transparency, collaboration, and a
         />
       </div>
 
-      <div className="p-5 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col grow">
         
         <p className="mb-3 font-normal text-gray-700">
           As the most powerful space telescope ever built, Webb is set to reveal the hidden universe in unprecedented detail. Webb is an international collaboration between NASA, the European Space Agency, and the Canadian Space Agency.

@@ -1,27 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState, useContext } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronDown, faChevronUp, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import Header from '../components/AdminHeader'
 import Footer from '../../components/Footer'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { searchKeyContext } from '../../context/contextShare'
 
 
   const Home = () => {
-  const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState("All");
-  const options = ["All", "Authors", "Articles", "Journals", "Conferences", "Books"];
-  const dropdownRef = useRef(null);
-
-  
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+  const { setSearchKey } = useContext(searchKeyContext);
 
   return (
     <>
@@ -34,49 +23,22 @@ import { Link } from 'react-router-dom'
           <div className="text-white flex justify-center items-center flex-col">
             <h3 className="text-5xl text-center">Advancing Technology for Humanity</h3>
 
-          
-            <div className="flex items-center w-full max-w-md bg-white shadow-sm mt-10 relative">
-             
-              <div className="relative" ref={dropdownRef}>
-                <button
-                  onClick={() => setOpen(!open)}
-                  className="px-4 py-3 text-gray-700 bg-white w-28 flex justify-between items-center focus:outline-none"
-                >
-                  <span>{selected}</span>
-                  <FontAwesomeIcon icon={open ? faChevronUp : faChevronDown} className="text-gray-500" />
-                </button>
-
-                {open && (
-                  <ul className="absolute left-0 top-full mt-1 w-28 bg-white shadow-md z-10">
-                    {options.map((option) => (
-                      <li
-                        key={option}
-                        className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-black"
-                        onClick={() => {
-                          setSelected(option);
-                          setOpen(false);
-                        }}
-                      >
-                        {option}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              
+            {/* Simple Search Bar (aligned with users Home) */}
+            <div className="flex items-center w-full max-w-md bg-white shadow-sm mt-10 rounded-full overflow-hidden">
               <input
                 type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search"
-                className="flex-grow py-3 px-4 text-gray-700 focus:outline-none placeholder-gray-400"
+                className="grow py-3 px-4 text-gray-700 focus:outline-none placeholder-gray-500"
               />
-
-              
-              <Link to={'/admin-collections'}>
-                <button className="px-4 text-blue-700 hover:text-blue-900">
-                  <FontAwesomeIcon icon={faMagnifyingGlass} />
-                </button>
-              </Link>
+              <button
+                className="px-4 text-blue-700 hover:text-blue-900"
+                onClick={() => { setSearchKey(query); navigate('/admin-collections'); }}
+                aria-label="Search"
+              >
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+              </button>
             </div>
           </div>
 
